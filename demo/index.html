@@ -54,17 +54,6 @@
 
       <!-- Playground: live generations with the visitor's own key -->
       <section class="panel" id="panel-play" role="tabpanel" aria-labelledby="tab-play" hidden>
-        <div class="box key-box">
-          <label class="field-label" for="p-key">VT LLM API key</label>
-          <div class="key-row">
-            <input id="p-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your own key">
-            <label class="check-inline"><input id="p-remember" type="checkbox"> Remember on this device</label>
-            <button id="p-forget" class="button-quiet" type="button">Forget key</button>
-          </div>
-          <p class="hint">Your key stays in this browser and is sent only to llm-api.arc.vt.edu. It is never stored on any
-            server or in this site. <b>The VT API needs the campus network or the VT VPN.</b></p>
-        </div>
-
         <div class="row">
           <div class="col-wide stack">
             <label class="box">
@@ -117,6 +106,17 @@
 
         <div class="section-label">Starter prompts</div>
         <div id="p-starters"></div>
+
+        <div class="box key-box">
+          <label class="field-label" for="p-key">VT LLM API key</label>
+          <div class="key-row">
+            <input id="p-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your own key">
+            <label class="check-inline"><input id="p-remember" type="checkbox"> Remember on this device</label>
+            <button id="p-forget" class="button-quiet" type="button">Forget key</button>
+          </div>
+          <p class="hint">Your key stays in this browser and is sent only to llm-api.arc.vt.edu. It is never stored on any
+            server or in this site. <b>The VT API needs the campus network or the VT VPN.</b></p>
+        </div>
       </section>
     </div>
   </body>

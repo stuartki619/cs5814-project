@@ -259,7 +259,7 @@ function setupPlayground(cfg) {
     const key = getKey();
     const user = $("p-user").value.trim();
     const reference = $("p-ref").value.trim();
-    if (!key) return status("Paste your VT LLM API key first.");
+    if (!key) return status("Paste your VT LLM API key in the box at the bottom of the page first.");
     if (!user) return status("Write a user message first.");
     if (judge.checked && !reference) return status("The judge needs a reference: write what is actually true.");
     if (!!$("p-prior").value.trim() !== !!$("p-follow").value.trim()) return status("For a second turn, fill in both the earlier reply and the follow-up.");

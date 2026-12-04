@@ -99,7 +99,7 @@ textarea::placeholder, input::placeholder { color: #a9b2b6; }
 .check-inline { font-size: 0.9rem; color: var(--ink-muted); white-space: nowrap; }
 
 /* key box */
-.key-box { margin-bottom: 16px; }
+.key-box { margin-top: 26px; }
 .key-row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
 .key-row input[type="password"] { flex: 1 1 280px; border: 1px solid var(--line); background: var(--tint); padding: 8px 12px; font-family: var(--sans); font-size: 1rem; }
 
