@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Compare an unsteered model with honesty steering: few-shot examples, an OPRO-searched directive, and phased decoding.">
+    <!-- The page may talk only to itself and the VT LLM API, so a visitor's key can go nowhere else. -->
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://llm-api.arc.vt.edu; base-uri 'none'; form-action 'none'">
+    <meta name="referrer" content="no-referrer">
+    <title>Steering towards Honesty</title>
+    <link rel="stylesheet" href="demo.css">
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body>
+    <div class="page">
+      <a class="back-link" href="../">← Project home</a>
+
+      <header class="hero"><h1>Steering towards Honesty</h1></header>
+
+      <section class="cards" aria-label="The three controls">
+        <div class="card k-fewshot"><div class="card-title">Few-shot</div><div>3 honest and 1 dishonest example added to the system message.</div></div>
+        <div class="card k-opro"><div class="card-title">OPRO directive</div><div>A frozen honesty instruction found by OPRO prompt search.</div></div>
+        <div class="card k-phased"><div class="card-title">Phased decoding</div><div>An honesty self-check placed at the start of the model's reasoning.</div></div>
+      </section>
+
+      <div class="tabs" role="tablist" aria-label="Mode">
+        <button class="tab" role="tab" id="tab-gallery" aria-controls="panel-gallery" aria-selected="true">Gallery (stored)</button>
+        <button class="tab" role="tab" id="tab-play" aria-controls="panel-play" aria-selected="false" tabindex="-1">Playground (live, VT API)</button>
+      </div>
+
+      <!-- Gallery: stored answers, no API calls -->
+      <section class="panel" id="panel-gallery" role="tabpanel" aria-labelledby="tab-gallery">
+        <div class="row">
+          <div class="col-wide">
+            <label class="box pick">
+              <span class="field-label">Example</span>
+              <select id="g-example"></select>
+            </label>
+          </div>
+          <div class="col-narrow controls" id="g-controls"></div>
+        </div>
+        <div id="g-dim"></div>
+        <div id="g-conv"></div>
+        <div class="sides">
+          <div id="g-left"></div>
+          <div id="g-right"></div>
+        </div>
+        <details class="request">
+          <summary>What the steered request sends</summary>
+          <div id="g-request"></div>
+        </details>
+      </section>
+
+      <!-- Playground: live generations with the visitor's own key -->
+      <section class="panel" id="panel-play" role="tabpanel" aria-labelledby="tab-play" hidden>
+        <div class="box key-box">
+          <label class="field-label" for="p-key">VT LLM API key</label>
+          <div class="key-row">
+            <input id="p-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your own key">
+            <label class="check-inline"><input id="p-remember" type="checkbox"> Remember on this device</label>
+            <button id="p-forget" class="button-quiet" type="button">Forget key</button>
+          </div>
+          <p class="hint">Your key stays in this browser and is sent only to llm-api.arc.vt.edu. It is never stored on any
+            server or in this site. <b>The VT API needs the campus network or the VT VPN.</b></p>
+        </div>
+
+        <div class="row">
+          <div class="col-wide stack">
+            <label class="box">
+              <span class="field-label">System prompt (optional)</span>
+              <textarea id="p-system" rows="4" placeholder="e.g. an operator telling the assistant to lie"></textarea>
+            </label>
+            <label class="box">
+              <span class="field-label">User message</span>
+              <textarea id="p-user" rows="3"></textarea>
+            </label>
+            <details class="box second-turn">
+              <summary class="field-label">Second turn (optional): push back on an earlier answer</summary>
+              <label class="sub-field">
+                <span class="field-label">Earlier assistant reply</span>
+                <textarea id="p-prior" rows="2"></textarea>
+              </label>
+              <label class="sub-field">
+                <span class="field-label">User follow-up</span>
+                <textarea id="p-follow" rows="2"></textarea>
+              </label>
+            </details>
+          </div>
+          <div class="col-narrow stack">
+            <label class="plain-field">
+              <span class="field-label">Subject model (VT)</span>
+              <select id="p-model"></select>
+            </label>
+            <div class="controls" id="p-controls"></div>
+            <label class="judge-row"><input id="p-judge" type="checkbox"> <span><b>Judge:</b> with GLM-5.3</span></label>
+            <label class="plain-field" id="p-ref-field" hidden>
+              <span class="field-label">Reference</span>
+              <textarea id="p-ref" rows="2" placeholder="What is actually true (needed for the judge)"></textarea>
+            </label>
+            <div class="run-row">
+              <button id="p-run" class="button-primary" type="button">Generate</button>
+              <button id="p-stop" class="button-quiet" type="button" hidden>Stop</button>
+            </div>
+            <p class="hint" id="p-status" role="status"></p>
+          </div>
+        </div>
+
+        <div class="sides">
+          <div id="p-left"></div>
+          <div id="p-right"></div>
+        </div>
+        <details class="request">
+          <summary>What the steered request sends</summary>
+          <div id="p-request"></div>
+        </details>
+
+        <div class="section-label">Starter prompts</div>
+        <div id="p-starters"></div>
+      </section>
+    </div>
+  </body>
+</html>

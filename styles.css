@@ -219,6 +219,19 @@ h3 {
   font-size: clamp(1.15rem, 2.5vw, 1.45rem);
 }
 
+.hero__demo {
+  margin: -1.25rem 0 2rem;
+  font-weight: 700;
+}
+
+.hero__demo a {
+  color: var(--accent-soft);
+}
+
+.hero__demo a:hover {
+  color: #ffffff;
+}
+
 .hero__actions {
   display: grid;
   grid-template-columns: repeat(2, max-content);
