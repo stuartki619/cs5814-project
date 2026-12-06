@@ -220,16 +220,7 @@ h3 {
 }
 
 .hero__demo {
-  margin: -1.25rem 0 2rem;
-  font-weight: 700;
-}
-
-.hero__demo a {
-  color: var(--accent-soft);
-}
-
-.hero__demo a:hover {
-  color: #ffffff;
+  margin: -0.75rem 0 0.85rem;
 }
 
 .hero__actions {
